@@ -65,6 +65,7 @@ const WHATSAPP_LOJA = "5583981266987";
 let carrinho = [];
 let produtoSelecionado = null;
 let quantidade = 1;
+let temServidor = false;
 
 // ELEMENTOS DO HTML
 const listaProdutos = document.getElementById("lista-produtos");
@@ -353,9 +354,13 @@ document.getElementById("btn-finalizar").addEventListener("click", () => {
     atualizarCarrinho();
 });
 
-// SALVAR CARRINHO NO NAVEGADOR
+// SALVAR CARRINHO NO NAVEGADOR E NO SERVIDOR
 async function salvarCarrinho() {
-    await fetch("/api/carrinho", {
+    localStorage.setItem("brasa-carrinho", JSON.stringify(carrinho))
+
+    if (!temServidor) return
+
+    await fetch("api/carrinho", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(carrinho)
@@ -365,11 +370,16 @@ async function salvarCarrinho() {
 // CARREGAR CARRINHO SALVO
 async function carregarCarrinho() {
     try {
-        const respota = await fetch("/api/carrinho")
-        carrinho = await respota.json()
+        const resposta = await fetch("api/carrinho")
+        if (!resposta.ok) throw new Error("API indisponível")
+
+        carrinho = await resposta.json()
+        temServidor = true
         avisoStorage.textContent = "Salvando no SQLite (brasa.db)"
     } catch (erro) {
-        console.error("Erro ao carregar o carrinho", erro)
+        // Sem servidor (GitHub Pages), usa o armazenamento do navegador
+        carrinho = JSON.parse(localStorage.getItem("brasa-carrinho")) || []
+        avisoStorage.textContent = "Salvando no navegador"
     }
 }
 

@@ -13,4 +13,6 @@ npm start
 
 Abra http://localhost:3010.
 
+Sem o servidor, como no GitHub Pages, o carrinho fica salvo no navegador.
+
 O número que recebe os pedidos fica em `WHATSAPP_LOJA`, no `app.js`.
