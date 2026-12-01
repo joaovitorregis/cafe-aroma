@@ -11,6 +11,14 @@ function foto(id) {
     return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
 }
 
+// TAMANHOS DOS REFRIGERANTES
+const TAMANHOS_REFRI = [
+    { nome: "Lata 350 ml", preco: 7.0 },
+    { nome: "600 ml", preco: 9.0 },
+    { nome: "1 L", preco: 11.0 },
+    { nome: "2 L", preco: 15.0 },
+];
+
 // LISTA DE PRODUTOS
 const produtos = [
     {
@@ -128,50 +136,69 @@ const produtos = [
     {
         id: 17,
         categoria: "bebidas",
-        nome: "Coca-Cola Lata",
-        descricao: "Lata de 350 ml, bem gelada.",
-        preco: 7.0,
+        nome: "Coca-Cola",
+        descricao: "Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
         imagem: foto(11256166),
     },
     {
         id: 18,
         categoria: "bebidas",
-        nome: "Coca-Cola Zero Lata",
-        descricao: "Lata de 350 ml, sem açúcar.",
-        preco: 7.0,
+        nome: "Coca-Cola Zero",
+        descricao: "Sem açúcar. Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
         imagem: foto(19504042),
-    },
-    {
-        id: 19,
-        categoria: "bebidas",
-        nome: "Coca-Cola 600 ml",
-        descricao: "Garrafa de 600 ml, bem gelada.",
-        preco: 10.0,
-        imagem: foto(35020136),
     },
     {
         id: 20,
         categoria: "bebidas",
-        nome: "Guaraná Antarctica Lata",
-        descricao: "Lata de 350 ml, o guaraná bem gelado.",
-        preco: 7.0,
+        nome: "Guaraná Antarctica",
+        descricao: "Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
         imagem: foto(32183186),
+    },
+    {
+        id: 27,
+        categoria: "bebidas",
+        nome: "Guaraná Antarctica Zero",
+        descricao: "Sem açúcar. Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
+        imagem: foto(32183186),
+        seloZero: true,
     },
     {
         id: 21,
         categoria: "bebidas",
         nome: "Fanta Laranja",
-        descricao: "Garrafa gelada sabor laranja.",
-        preco: 7.0,
+        descricao: "Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
         imagem: foto(17408558),
+    },
+    {
+        id: 28,
+        categoria: "bebidas",
+        nome: "Fanta Laranja Zero",
+        descricao: "Sem açúcar. Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
+        imagem: foto(17408558),
+        seloZero: true,
     },
     {
         id: 22,
         categoria: "bebidas",
         nome: "Sprite",
-        descricao: "Garrafa gelada sabor limão.",
-        preco: 7.0,
+        descricao: "Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
         imagem: foto(4161715),
+    },
+    {
+        id: 29,
+        categoria: "bebidas",
+        nome: "Sprite Zero",
+        descricao: "Sem açúcar. Lata, 600 ml, 1 L ou 2 L.",
+        tamanhos: TAMANHOS_REFRI,
+        imagem: foto(4161715),
+        seloZero: true,
     },
     {
         id: 23,
@@ -222,6 +249,7 @@ const WHATSAPP_LOJA = "5583981266987";
 let carrinho = [];
 let produtoSelecionado = null;
 let quantidade = 1;
+let tamanhoSelecionado = 0;
 let temServidor = false;
 
 // ELEMENTOS DO HTML
@@ -236,6 +264,7 @@ const modalImagem = document.getElementById("modal-imagem");
 const modalNome = document.getElementById("modal-nome");
 const modalDescricao = document.getElementById("modal-descricao");
 const modalPreco = document.getElementById("modal-preco");
+const modalTamanhos = document.getElementById("modal-tamanhos");
 const modalQtd = document.getElementById("modal-qtd");
 
 const btnAdicionar = document.getElementById("btn-adicionar");
@@ -280,6 +309,8 @@ function criarCard(produto) {
     return `
         <div class="col-6 col-md-4 col-lg-3">
             <div class="card card-brasa h-100" onclick="abrirModal(${produto.id})">
+                ${produto.seloZero ? '<span class="selo-zero">ZERO</span>' : ""}
+
                 <img
                     class="card-img-top"
                     src="${produto.imagem}"
@@ -296,7 +327,8 @@ function criarCard(produto) {
 
                     <div class="d-flex justify-content-between align-items-center mt-auto">
                         <span class="preco">
-                            ${formatarPreco(produto.preco)}
+                            ${produto.tamanhos ? '<small class="a-partir">a partir de</small>' : ""}
+                            ${formatarPreco(produto.tamanhos ? produto.tamanhos[0].preco : produto.preco)}
                         </span>
 
                         <button class="btn-add" type="button">+</button>
@@ -314,24 +346,61 @@ function abrirModal(id) {
     if (!produtoSelecionado) return;
 
     quantidade = 1;
+    tamanhoSelecionado = 0;
 
     modalImagem.src = produtoSelecionado.imagem;
     modalImagem.alt = produtoSelecionado.nome;
     modalNome.textContent = produtoSelecionado.nome;
     modalDescricao.textContent = produtoSelecionado.descricao;
-    modalPreco.textContent = formatarPreco(produtoSelecionado.preco);
 
+    renderizarTamanhos();
     atualizarModal();
 
     modal.show();
+}
+
+// MOSTRAR OS TAMANHOS DA BEBIDA
+function renderizarTamanhos() {
+    modalTamanhos.innerHTML = (produtoSelecionado.tamanhos || []).map((tamanho, indice) => `
+        <button
+            type="button"
+            class="btn-tamanho ${indice === tamanhoSelecionado ? "ativo" : ""}"
+            onclick="escolherTamanho(${indice})"
+        >${tamanho.nome}</button>
+    `).join("");
+}
+
+// TROCAR O TAMANHO ESCOLHIDO
+function escolherTamanho(indice) {
+    tamanhoSelecionado = indice;
+
+    renderizarTamanhos();
+    atualizarModal();
+}
+
+// PRODUTO COM O TAMANHO ESCOLHIDO
+function itemSelecionado() {
+    if (!produtoSelecionado.tamanhos) return produtoSelecionado;
+
+    const tamanho = produtoSelecionado.tamanhos[tamanhoSelecionado];
+
+    return {
+        ...produtoSelecionado,
+        // Cada tamanho vira um item diferente no carrinho
+        id: produtoSelecionado.id * 10 + tamanhoSelecionado,
+        nome: `${produtoSelecionado.nome} ${tamanho.nome}`,
+        preco: tamanho.preco
+    };
 }
 
 // ATUALIZAR INFORMAÇÕES DO MODAL
 function atualizarModal() {
     modalQtd.textContent = quantidade;
 
-    const subtotal = produtoSelecionado.preco * quantidade;
+    const { preco } = itemSelecionado();
+    const subtotal = preco * quantidade;
 
+    modalPreco.textContent = formatarPreco(preco);
     btnAdicionar.textContent = `Adicionar ${formatarPreco(subtotal)}`;
 }
 
@@ -353,7 +422,7 @@ document.getElementById("btn-menos").addEventListener("click", () => {
 btnAdicionar.addEventListener("click", () => {
     if (!produtoSelecionado) return;
 
-    adicionarAoCarrinho(produtoSelecionado, quantidade);
+    adicionarAoCarrinho(itemSelecionado(), quantidade);
 
     modal.hide();
 });
@@ -362,7 +431,7 @@ btnAdicionar.addEventListener("click", () => {
 btnRemover.addEventListener("click", () => {
     if (!produtoSelecionado) return;
 
-    removerDoCarrinho(produtoSelecionado.id);
+    removerDoCarrinho(itemSelecionado().id);
 
     modal.hide();
 });
