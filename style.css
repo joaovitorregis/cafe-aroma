@@ -121,6 +121,42 @@ body {
     font-size: 1.2rem;
 }
 
+/* ===== CATEGORIAS ===== */
+.atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.btn-categoria {
+    border: 1px solid var(--destaque);
+    border-radius: 20px;
+    color: var(--destaque);
+    font-weight: 600;
+}
+
+.btn-categoria:hover {
+    background-color: var(--destaque);
+    color: var(--branco);
+}
+
+.categoria {
+    scroll-margin-top: 80px;
+    margin-bottom: 48px;
+}
+
+.titulo-categoria {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* Fotos mais altas para as latas e garrafas aparecerem inteiras */
+#bebidas .card-brasa img {
+    height: 260px;
+}
+
 /* ===== MODAL ===== */
 .modal-content {
     border: none;
