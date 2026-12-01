@@ -1,20 +1,20 @@
 /* ===== CORES E FONTE ===== */
 :root {
-    --cafe-escuro: #2f1b12;
-    --cafe: #c67c4e;
-    --creme: #f5efe6;
+    --escuro: #1c1210;
+    --destaque: #d9381e;
+    --fundo: #fff6ea;
     --branco: #ffffff;
 }
 
 body {
     font-family: "Poppins", sans-serif;
-    background-color: var(--creme);
-    color: var(--cafe-escuro);
+    background-color: var(--fundo);
+    color: var(--escuro);
 }
 
 /* ===== NAVBAR ===== */
 .navbar {
-    background-color: var(--cafe-escuro);
+    background-color: var(--escuro);
 }
 
 .navbar-brand {
@@ -23,7 +23,7 @@ body {
 }
 
 .navbar-brand i {
-    color: var(--cafe);
+    color: var(--destaque);
 }
 
 .btn-carrinho {
@@ -36,7 +36,7 @@ body {
     position: absolute;
     top: 0;
     right: 0;
-    background-color: var(--cafe);
+    background-color: var(--destaque);
     font-size: 0.7rem;
     border-radius: 50%;
 }
@@ -45,12 +45,12 @@ body {
 .banner {
     padding: 90px 0;
     color: var(--branco);
-    background: linear-gradient(rgba(47, 27, 18, 0.75), rgba(47, 27, 18, 0.75)),
-        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600&q=80") center / cover;
+    background: linear-gradient(rgba(28, 18, 16, 0.7), rgba(28, 18, 16, 0.7)),
+        url("https://images.pexels.com/photos/34973505/pexels-photo-34973505.jpeg?auto=compress&cs=tinysrgb&w=1600") center / cover;
 }
 
 .banner .tag {
-    background-color: var(--cafe);
+    background-color: var(--destaque);
     padding: 4px 14px;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -63,16 +63,16 @@ body {
 }
 
 /* ===== BOTÃO PADRÃO ===== */
-.btn-cafe {
-    background-color: var(--cafe);
+.btn-brasa {
+    background-color: var(--destaque);
     color: var(--branco);
     border-radius: 14px;
     padding: 10px 24px;
     font-weight: 600;
 }
 
-.btn-cafe:hover {
-    background-color: #a8633a;
+.btn-brasa:hover {
+    background-color: #b02a14;
     color: var(--branco);
 }
 
@@ -82,7 +82,7 @@ body {
     margin-bottom: 24px;
 }
 
-.card-cafe {
+.card-brasa {
     background-color: var(--branco);
     border: none;
     border-radius: 20px;
@@ -91,18 +91,18 @@ body {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.card-cafe:hover {
+.card-brasa:hover {
     transform: translateY(-6px);
-    box-shadow: 0 12px 24px rgba(47, 27, 18, 0.15);
+    box-shadow: 0 12px 24px rgba(28, 18, 16, 0.15);
 }
 
-.card-cafe img {
+.card-brasa img {
     height: 180px;
     object-fit: cover;
     border-radius: 16px;
 }
 
-.card-cafe .card-body {
+.card-brasa .card-body {
     padding: 12px 4px 4px;
 }
 
@@ -116,7 +116,7 @@ body {
     height: 36px;
     border: none;
     border-radius: 10px;
-    background-color: var(--cafe);
+    background-color: var(--destaque);
     color: var(--branco);
     font-size: 1.2rem;
 }
@@ -164,13 +164,13 @@ body {
 }
 
 .btn-qtd:hover {
-    background-color: var(--cafe);
+    background-color: var(--destaque);
     color: var(--branco);
 }
 
 /* ===== CARRINHO ===== */
 .offcanvas {
-    background-color: var(--creme);
+    background-color: var(--fundo);
 }
 
 .item-carrinho {

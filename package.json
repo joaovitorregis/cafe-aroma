@@ -1,0 +1,17 @@
+{
+  "name": "brasa-burger",
+  "version": "1.0.0",
+  "description": "Cardápio online de hamburgueria com pedido pelo WhatsApp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

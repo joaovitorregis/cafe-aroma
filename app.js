@@ -2,61 +2,64 @@
 const produtos = [
     {
         id: 1,
-        nome: "Espresso",
-        descricao: "Café curto e intenso, extraído na hora.",
-        preco: 6.5,
-        imagem: "https://images.pexels.com/photos/38523136/pexels-photo-38523136.jpeg",
+        nome: "Brasa Clássico",
+        descricao: "Hambúrguer na brasa, queijo, salada fresca e molho da casa.",
+        preco: 22.0,
+        imagem: "https://images.pexels.com/photos/36869526/pexels-photo-36869526.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 2,
-        nome: "Cappuccino",
-        descricao: "Espresso, leite vaporizado e espuma cremosa.",
-        preco: 12.0,
-        imagem: "https://images.pexels.com/photos/39537967/pexels-photo-39537967.jpeg",
+        nome: "Cheese Bacon",
+        descricao: "Hambúrguer, queijo derretido e bacon crocante.",
+        preco: 27.0,
+        imagem: "https://images.pexels.com/photos/9397242/pexels-photo-9397242.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 3,
-        nome: "Latte",
-        descricao: "Bastante leite, um toque de café e arte na xícara.",
-        preco: 11.0,
-        imagem: "https://images.pexels.com/photos/16628466/pexels-photo-16628466.jpeg",
+        nome: "Duplo Brasa",
+        descricao: "Duas carnes, queijo em dobro e muito sabor.",
+        preco: 32.0,
+        imagem: "https://images.pexels.com/photos/14709723/pexels-photo-14709723.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 4,
-        nome: "Café Gelado",
-        descricao: "Café coado gelado servido com cubos de gelo, vindos da Noruega.",
-        preco: 10.5,
-        imagem: "https://images.pexels.com/photos/18142624/pexels-photo-18142624.jpeg",
+        nome: "Frango Crocante",
+        descricao: "Filé de frango empanado, queijo e alface.",
+        preco: 24.0,
+        imagem: "https://images.pexels.com/photos/9211149/pexels-photo-9211149.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 5,
-        nome: "Mocha",
-        descricao: "Espresso com chocolate e leite vaporizado.",
-        preco: 13.5,
-        imagem: "https://images.pexels.com/photos/20066366/pexels-photo-20066366.jpeg",
+        nome: "Veggie da Casa",
+        descricao: "Hambúrguer vegetal, verduras frescas e molho cremoso.",
+        preco: 25.0,
+        imagem: "https://images.pexels.com/photos/12431640/pexels-photo-12431640.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 6,
-        nome: "Café Coado",
-        descricao: "O clássico passado no filtro, suave e aromático.",
-        preco: 7.0,
-        imagem: "https://images.pexels.com/photos/36643347/pexels-photo-36643347.jpeg",
+        nome: "Batata Frita",
+        descricao: "Porção sequinha e crocante, com molho.",
+        preco: 14.0,
+        imagem: "https://images.pexels.com/photos/5779487/pexels-photo-5779487.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 7,
-        nome: "Suco de Caju",
-        descricao: "Caju colhido na hora, no quintal da loja.",
-        preco: 25.0,
-        imagem: "https://images.pexels.com/photos/15141036/pexels-photo-15141036.jpeg",
+        nome: "Milkshake de Chocolate",
+        descricao: "Cremoso, gelado e coberto com chantilly.",
+        preco: 18.0,
+        imagem: "https://images.pexels.com/photos/32469289/pexels-photo-32469289.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
         id: 8,
-        nome: "Suco de Manga",
-        descricao: "Suco feito com mangas selecionadas a dedo do chão do vizinho.",
-        preco: 35.0,
-        imagem: "https://images.pexels.com/photos/4955264/pexels-photo-4955264.jpeg",
+        nome: "Refrigerante",
+        descricao: "Copo bem gelado para acompanhar o lanche.",
+        preco: 7.0,
+        imagem: "https://images.pexels.com/photos/8879626/pexels-photo-8879626.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
 ];
+
+// NÚMERO DA LOJA (55 + DDD + número)
+const WHATSAPP_LOJA = "5583981266987";
 
 // VARIÁVEIS DO SISTEMA
 let carrinho = [];
@@ -100,8 +103,7 @@ function renderizarProdutos() {
     produtos.forEach((produto) => {
         listaProdutos.innerHTML += `
             <div class="col-6 col-md-4 col-lg-3">
-                <div class="card card-cafe h-100" onclick="abrirModal(${produto.id})">
-                
+                <div class="card card-brasa h-100" onclick="abrirModal(${produto.id})">
 
                     <img
                         class="card-img-top"
@@ -282,20 +284,22 @@ function renderizarCarrinho() {
         `;
     });
 
-    // CALCULAR VALOR TOTAL
-    const valorTotal = carrinho.reduce(
-        (soma, item) => soma + item.preco * item.quantidade,
-        0
-    );
-
     // CALCULAR QUANTIDADE DE ITENS
     const totalItens = carrinho.reduce(
         (soma, item) => soma + item.quantidade,
         0
     );
 
-    total.textContent = formatarPreco(valorTotal);
+    total.textContent = formatarPreco(calcularTotal());
     contador.textContent = totalItens;
+}
+
+// CALCULAR VALOR TOTAL
+function calcularTotal() {
+    return carrinho.reduce(
+        (soma, item) => soma + item.preco * item.quantidade,
+        0
+    );
 }
 
 // ATUALIZAR CARRINHO
@@ -310,15 +314,41 @@ document.getElementById("btn-limpar").addEventListener("click", () => {
     atualizarCarrinho();
 });
 
-// FINALIZAR PEDIDO
+// MONTAR A MENSAGEM DO PEDIDO
+function montarMensagemPedido() {
+    const linhas = carrinho.map((item) => {
+        const subtotal = formatarPreco(item.preco * item.quantidade);
+
+        return `${item.quantidade}x ${item.nome} (${formatarPreco(item.preco)}) = ${subtotal}`;
+    });
+
+    return [
+        "Olá! Quero fazer este pedido na Brasa Burger:",
+        "",
+        ...linhas,
+        "",
+        `Total: ${formatarPreco(calcularTotal())}`
+    ].join("\n");
+}
+
+// FINALIZAR PEDIDO PELO WHATSAPP
 document.getElementById("btn-finalizar").addEventListener("click", () => {
     if (carrinho.length === 0) {
         alert("Adicione algum produto antes de finalizar!");
         return;
     }
 
-    alert("Pedido realizado com sucesso!");
+    const mensagem = encodeURIComponent(montarMensagemPedido());
+    const url = `https://wa.me/${WHATSAPP_LOJA}?text=${mensagem}`;
+    const janela = window.open(url, "_blank");
 
+    // Se a nova aba for bloqueada, abre na mesma e mantém o carrinho
+    if (!janela) {
+        window.location.href = url;
+        return;
+    }
+
+    janela.opener = null;
     carrinho = [];
     atualizarCarrinho();
 });
@@ -337,7 +367,7 @@ async function carregarCarrinho() {
     try {
         const respota = await fetch("/api/carrinho")
         carrinho = await respota.json()
-        avisoStorage.textContent = "Salvando no SQLite (cafe.db)"
+        avisoStorage.textContent = "Salvando no SQLite (brasa.db)"
     } catch (erro) {
         console.error("Erro ao carregar o carrinho", erro)
     }

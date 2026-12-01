@@ -5,9 +5,15 @@ const PORTA = process.env.PORT || 3010
 
 const app = express()
 app.use(express.json())
-app.use(express.static(__dirname))
 
-const db = new DatabaseSync("cafe.db")
+// Entrega só os arquivos do site, sem expor o servidor e o banco
+const ARQUIVOS = { "/": "index.html", "/app.js": "app.js", "/style.css": "style.css" }
+
+for (const [rota, arquivo] of Object.entries(ARQUIVOS)) {
+    app.get(rota, (req, res) => res.sendFile(arquivo, { root: __dirname }))
+}
+
+const db = new DatabaseSync("brasa.db")
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS carrinho(
@@ -42,5 +48,5 @@ app.listen(PORTA, (erro) => {
         console.error(`Não foi possivel iniciar na porta ${PORTA}: ${erro.message}`)
         return
     }
-    console.log(`Café Aroma rodando em http://localhost:${PORTA}`)
+    console.log(`Brasa Burger rodando em http://localhost:${PORTA}`)
 })
